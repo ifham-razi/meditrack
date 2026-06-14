@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediTrack — Smart Healthcare Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0D6E6E; --teal-dark: #094F4F; --teal-light: #E6F4F4;
+    --dark: #111827; --text: #374151; --muted: #6B7280;
+    --border: #E5E7EB; --bg: #F8FAFA; --white: #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%; height: 62px;
+    background: white; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+  .logo-cross { width: 32px; height: 32px; background: var(--teal); border-radius: 6px; position: relative; flex-shrink: 0; }
+  .logo-cross::before, .logo-cross::after { content: ''; position: absolute; background: white; border-radius: 2px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .logo-cross::before { width: 14px; height: 3px; }
+  .logo-cross::after { width: 3px; height: 14px; }
+  .logo-name { font-family: 'Lora', serif; font-size: 1.2rem; font-weight: 700; color: var(--dark); }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; font-weight: 500; padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; transition: all 0.15s; }
+  .nav-links a:hover { color: var(--teal); border-color: var(--teal); }
+  .nav-links .nav-login { background: var(--teal); color: white; border-color: var(--teal); }
+  .nav-links .nav-login:hover { background: var(--teal-dark); }
+  .hero { display: flex; align-items: flex-start; justify-content: space-between; padding: 60px 6% 80px; background: white; min-height: calc(100vh - 62px); gap: 60px; }
+  .hero-left { flex: 1; max-width: 500px; }
+  .hero-left h1 { font-family: 'Lora', serif; font-size: 3rem; line-height: 1.15; color: var(--dark); margin-bottom: 18px; font-weight: 700; }
+  .hero-left h1 em { color: var(--teal); font-style: normal; }
+  .hero-sub { font-size: 0.95rem; color: var(--muted); line-height: 1.75; margin-bottom: 4px; }
+  .hero-sub2 { font-size: 0.92rem; color: var(--muted); line-height: 1.6; margin-bottom: 36px; }
+  .cta-group { display: flex; flex-direction: column; gap: 12px; max-width: 320px; }
+  .btn-patient { display: flex; align-items: center; justify-content: center; padding: 13px 20px; background: var(--teal); color: white; border: 2px solid var(--teal); border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-align: center; }
+  .btn-patient:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .btn-provider { display: flex; align-items: center; justify-content: center; padding: 13px 20px; background: white; color: var(--teal); border: 2px solid var(--teal); border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none; font-family: 'DM Sans', sans-serif; transition: all 0.2s; text-align: center; }
+  .btn-provider:hover { background: var(--teal-light); }
+  .hero-right { flex: 1; max-width: 420px; display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+  .feat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.2s; }
+  .feat-card:hover { border-color: var(--teal); background: var(--teal-light); }
+  .feat-icon { width: 42px; height: 42px; background: white; border: 1px solid var(--border); border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feat-icon svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+  .feat-text h3 { font-size: 0.92rem; font-weight: 700; color: var(--dark); margin-bottom: 5px; }
+  .feat-text p { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 860px) { .hero { flex-direction: column; gap: 40px; padding: 40px 6%; } .hero-right { max-width: 100%; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="{{ url_for('landing') }}" class="logo">
+    <div class="logo-cross"></div>
+    <span class="logo-name">MediTrack</span>
+  </a>
+  <div class="nav-links">
+    <a href="#">Features</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    {% if current_user.is_authenticated %}
+    <a href="{{ url_for('dashboard') }}" class="nav-login">Dashboard</a>
+    {% else %}
+    <a href="{{ url_for('login') }}" class="nav-login">Login</a>
+    {% endif %}
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-left">
+    <h1>Your Health,<br><em>Simplified</em></h1>
+    <p class="hero-sub">Manage appointments, medications, and health</p>
+    <p class="hero-sub2">records all in one place.</p>
+    <div class="cta-group">
+      <a href="{{ url_for('signup') }}" class="btn-patient">Get started as Patient</a>
+      <a href="{{ url_for('login') }}" class="btn-provider">I'm a Healthcare Provider</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="feat-card">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6M7 4H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V8l-5-4H7z"/><path d="M13 4v4h4"/></svg></div>
+      <div class="feat-text"><h3>Digital Records</h3><p>Store and access your complete medical history</p></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <div class="feat-text"><h3>Smart Scheduling</h3><p>Book appointments with ease and get reminders</p></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></div>
+      <div class="feat-text"><h3>Medication Tracker</h3><p>Never miss a dose with smart reminders</p></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
